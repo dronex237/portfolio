@@ -75,7 +75,7 @@ export function Contact() {
 
               <button
                 onClick={copy}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-[10px] uppercase tracking-label text-muted transition-all hover:border-accent hover:text-accent"
+                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-line px-5 font-mono text-[10px] uppercase tracking-label text-muted transition-all hover:border-accent hover:text-accent"
               >
                 {copied ? (
                   <>

@@ -142,7 +142,7 @@ export function Hero() {
             <div className="absolute -bottom-3 -left-3 h-16 w-16 border-b border-l border-accent/60" />
 
             <div className="relative overflow-hidden rounded-[3px] bg-bone p-3 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.75)]">
-              <div className="mb-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-label text-ink/50">
+              <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-label text-ink/65">
                 <span>N° 001</span>
                 <span>Douala · CM</span>
               </div>
@@ -167,14 +167,14 @@ export function Hero() {
                   Lekeumo Kenfack
                 </p>
 
-                <dl className="mt-3 space-y-1.5 font-mono text-[9.5px] uppercase leading-none tracking-label text-ink/55">
+                <dl className="mt-3 space-y-1.5 font-mono text-[10px] uppercase leading-none tracking-label text-ink/75">
                   {[
                     ["Rôle", t.hero.badgeRole],
                     ["Base", t.hero.badgeLoc],
                     ["Langues", t.hero.badgeLang],
                   ].map(([k, v]) => (
                     <div key={k} className="flex items-baseline justify-between gap-3">
-                      <dt className="shrink-0 text-ink/35">{k}</dt>
+                      <dt className="shrink-0 text-ink/65">{k}</dt>
                       <dd className="text-right">{v}</dd>
                     </div>
                   ))}
@@ -196,6 +196,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.3 }}
+        aria-hidden
         className="marquee relative flex items-center gap-6 border-y border-line bg-ink-2/60 py-4 backdrop-blur-sm"
       >
         <div className="marquee-track flex shrink-0 items-center gap-6" style={{ ["--dur" as string]: "46s" }}>

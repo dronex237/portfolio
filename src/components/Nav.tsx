@@ -21,6 +21,16 @@ export function Nav() {
     };
   }, [open]);
 
+  // Échappement clavier depuis le menu mobile
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const links = [
     { href: "#work", label: t.nav.work },
     { href: "#about", label: t.nav.about },
@@ -75,7 +85,8 @@ export function Nav() {
                   key={l}
                   onClick={() => setLang(l)}
                   aria-label={`Passer en ${l === "fr" ? "français" : "anglais"}`}
-                  className={`relative rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-label transition-colors ${
+                  aria-pressed={lang === l}
+                  className={`relative flex h-10 min-w-11 items-center justify-center rounded-full px-3 font-mono text-[11px] uppercase tracking-label transition-colors ${
                     lang === l ? "text-ink" : "text-muted hover:text-bone"
                   }`}
                 >
@@ -93,7 +104,7 @@ export function Nav() {
 
             <a
               href="#contact"
-              className="hidden rounded-full border border-line px-4 py-1.5 font-mono text-[11px] uppercase tracking-label text-bone transition-all hover:border-accent hover:bg-accent hover:text-ink sm:block"
+              className="hidden h-10 items-center rounded-full border border-line px-5 font-mono text-[11px] uppercase tracking-label text-bone transition-all hover:border-accent hover:bg-accent hover:text-ink sm:flex"
             >
               {t.nav.cta}
             </a>
@@ -101,7 +112,9 @@ export function Nav() {
             <button
               onClick={() => setOpen(true)}
               aria-label={t.nav.menu}
-              className="flex h-8 w-8 flex-col items-center justify-center gap-[5px] md:hidden"
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
             >
               <span className="h-px w-5 bg-bone" />
               <span className="h-px w-5 bg-bone" />
@@ -117,6 +130,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
+            id="menu-mobile"
             className="fixed inset-0 z-[70] bg-ink md:hidden"
           >
             <div className="hatch absolute inset-0 opacity-40" />
@@ -128,7 +142,8 @@ export function Nav() {
                 <button
                   onClick={() => setOpen(false)}
                   aria-label={t.nav.close}
-                  className="font-mono text-[11px] uppercase tracking-label text-muted"
+                  autoFocus
+                  className="-mr-3 flex h-11 items-center px-3 font-mono text-[11px] uppercase tracking-label text-muted"
                 >
                   {t.nav.close}
                 </button>

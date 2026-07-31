@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import {
   createContext,
   useCallback,
@@ -279,7 +280,13 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     [lang, setLang, toggle],
   );
 
-  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
+  return (
+    <LangContext.Provider value={value}>
+      {/* Framer Motion n'observe pas la règle CSS prefers-reduced-motion :
+          MotionConfig la lui applique explicitement. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LangContext.Provider>
+  );
 }
 
 export function useLang() {
