@@ -147,7 +147,7 @@ export function Hero() {
                 <span>Douala · CM</span>
               </div>
 
-              <div className="relative aspect-[4/5] overflow-hidden bg-ink-3">
+              <div className="relative aspect-square overflow-hidden bg-ink-3">
                 {/* Halo discret derriere le visage, pour detacher le sujet */}
                 <div
                   aria-hidden
