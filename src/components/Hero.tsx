@@ -129,8 +129,8 @@ export function Hero() {
 
         {/* Carte portrait */}
         <motion.div
-          initial={{ opacity: 0, y: 40, rotate: -6 }}
-          animate={{ opacity: 1, y: 0, rotate: -2.2 }}
+          initial={{ opacity: 0, y: 40, rotate: -4 }}
+          animate={{ opacity: 1, y: 0, rotate: -1.3 }}
           transition={{ duration: 1.1, delay: 0.5, ease: EASE }}
           style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1200 }}
           className="mx-auto w-full max-w-[330px] lg:col-span-5 lg:mx-0 lg:ml-auto lg:max-w-[370px]"
@@ -141,46 +141,59 @@ export function Hero() {
             <div className="absolute -right-3 -top-3 h-16 w-16 border-r border-t border-accent/60" />
             <div className="absolute -bottom-3 -left-3 h-16 w-16 border-b border-l border-accent/60" />
 
-            <div className="relative overflow-hidden rounded-[3px] bg-bone p-3 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.75)]">
-              <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-label text-ink/65">
+            <div className="relative overflow-hidden rounded-[3px] border border-line-2 bg-ink-2 p-3 shadow-[0_40px_90px_-20px_rgba(0,0,0,0.75)]">
+              <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-label text-muted">
                 <span>N° 001</span>
                 <span>Douala · CM</span>
               </div>
 
-              <div className="relative aspect-[4/5] overflow-hidden bg-bone-2">
+              <div className="relative aspect-[4/5] overflow-hidden bg-ink-3">
+                {/* Halo discret derriere le visage, pour detacher le sujet */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(58% 44% at 50% 30%, rgba(214,242,75,0.09), transparent 72%)",
+                  }}
+                />
                 <Image
-                  src="/yan.jpeg"
+                  src="/yan-cutout.png"
                   alt="Paul Yan Ruissel Lekeumo Kenfack"
                   fill
                   priority
                   sizes="(max-width: 1024px) 330px, 370px"
                   className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/12 to-transparent" />
+                {/* Le buste se fond dans la carte plutot que d'etre coupe net */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink-3 via-ink-3/60 to-transparent"
+                />
               </div>
 
-              <div className="mt-3 border-t border-ink/12 pt-3">
-                <p className="font-display text-[1.35rem] leading-none text-ink">
+              <div className="mt-3 border-t border-line pt-3">
+                <p className="font-display text-[1.35rem] leading-none text-bone">
                   Paul Yan Ruissel
                 </p>
-                <p className="font-display text-[1.35rem] leading-tight text-ink/70">
+                <p className="font-display text-[1.35rem] leading-tight text-bone-2/70">
                   Lekeumo Kenfack
                 </p>
 
-                <dl className="mt-3 space-y-1.5 font-mono text-[10px] uppercase leading-none tracking-label text-ink/75">
+                <dl className="mt-3 space-y-1.5 font-mono text-[10px] uppercase leading-none tracking-label text-bone-2">
                   {[
                     ["Rôle", t.hero.badgeRole],
                     ["Base", t.hero.badgeLoc],
                     ["Langues", t.hero.badgeLang],
                   ].map(([k, v]) => (
-                    <div key={k} className="flex items-baseline justify-between gap-3">
-                      <dt className="shrink-0 text-ink/65">{k}</dt>
+                    <div key={k} className="grid grid-cols-[auto_1fr] items-baseline gap-x-3">
+                      <dt className="shrink-0 text-muted">{k}</dt>
                       <dd className="text-right">{v}</dd>
                     </div>
                   ))}
-                  <div className="flex items-center justify-between gap-3 pt-1.5">
-                    <dt className="shrink-0 text-ink/35">Statut</dt>
-                    <dd className="rounded-full bg-accent px-2 py-[3px] text-ink">
+                  <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 pt-1.5">
+                    <dt className="shrink-0 text-muted">Statut</dt>
+                    <dd className="justify-self-end rounded-full bg-accent px-2 py-[3px] text-ink">
                       {t.hero.badgeStatus}
                     </dd>
                   </div>
