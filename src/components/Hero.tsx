@@ -16,7 +16,7 @@ import { RevealWords } from "./ui/Reveal";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
@@ -104,7 +104,7 @@ export function Hero() {
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-y-0.5" />
             </a>
             <a
-              href={contact.cv}
+              href={contact.cv[lang]}
               download
               className="group inline-flex items-center gap-2.5 rounded-full border border-line px-6 py-3.5 font-mono text-[12px] uppercase tracking-label text-bone transition-all hover:border-bone-2"
             >

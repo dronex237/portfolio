@@ -29,7 +29,7 @@ export function Contact() {
     { icon: LinkedinIcon, label: t.contact.linkedin, value: "in/yan-lekeumo", href: contact.linkedin },
     { icon: GithubIcon, label: t.contact.github, value: "@dronex237", href: contact.github },
     { icon: Phone, label: t.contact.whatsapp, value: contact.phone, href: contact.whatsapp },
-    { icon: Download, label: t.contact.cv, value: t.contact.cvSub, href: contact.cv, download: true },
+    { icon: Download, label: t.contact.cv, value: t.contact.cvSub, href: contact.cv[lang], download: true },
   ];
 
   return (

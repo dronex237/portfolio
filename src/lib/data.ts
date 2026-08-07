@@ -237,5 +237,8 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/yan-lekeumo-4a032930a",
   github: "https://github.com/dronex237",
   location: { fr: "Douala, Cameroun", en: "Douala, Cameroon" } as L,
-  cv: "/CV-Lekeumo-Kenfack-Paul-Yan.pdf",
+  cv: {
+    fr: "/CV-Lekeumo-Kenfack-Paul-Yan-FR.pdf",
+    en: "/CV-Lekeumo-Kenfack-Paul-Yan-EN.pdf",
+  } as L,
 };
